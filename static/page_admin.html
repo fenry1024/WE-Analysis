@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <script src="/static/script_admin.js?v=2.2" defer></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css?v=1.2">
+  <script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.css">
+  <style>
+    .section:last-of-type,
+    .section:nth-last-of-type(2) {
+        text-align: right;
+    }
+
+    .section:nth-of-type(2) {
+        border-top: 2px solid #ddd; 
+        margin-top: 20px;
+        padding-top: 20px; 
+    }
+</style>
+</head>
+<body class="grey lighten-3">
+  <div class="container">
+    <h4>Welcome, Admin</h4>
+    <div class="section">
+      <h5>Modify the matching topic of paper</h5>
+      <div class="card">
+          <!-- selector for year -->
+          <div class="row year-slider">
+              <div class="col s12">
+                  <label for="yearRange1">Select a year: <span id="selectedYear1" class="blue-text">2024</span></label>
+                  <p class="range-field">
+                      <input type="range" id="yearRange1" min="2015" max="2024" value="2024" step="1">
+                  </p>
+              </div>
+          </div>
+      </div>
+
+      <div class="card">
+          <div class="row">
+              <div class="input-field topic-selector1">                
+                  <select id="paperSelect1">
+                      <option value="" disabled selected>-- select --</option>
+                  </select>
+                  <label for="paperSelect1">Select Paper:</label>
+              </div>
+          </div>
+      </div>
+      
+      <div class="row">
+          <p class="center">matches to</p>
+      </div>
+      
+      <div class="card">
+          <div class="row">
+              <div class="input-field topic-selector1">
+                  <select id="topicSelect1">
+                      <option value="" disabled selected>-- select --</option>
+                  </select>
+                  <label for="topicSelect1">Select Topic:</label>
+              </div>
+          </div>
+      </div>
+      <div class="row">
+          <div class="col s12 right-align">
+            <button id="updateButton" class="btn blue">modify data</button>
+          </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h6>To add the list of topics, paper data and match analysis data for the current year: </h6>
+      <button class="mdc-button mdc-button--raised" id="updateButton2">
+        <span class="mdc-button__ripple"></span>
+        <span class="mdc-button__label">Add data</span>
+      </button>
+      <p id="status2"></p>
+    </div>
+
+    <div class="section">
+      <h6>Update the number of citations for each paper: </h6>
+      <button class="mdc-button mdc-button--raised" id="updateButton3">
+        <span class="mdc-button__ripple"></span>
+        <span class="mdc-button__label">Update Citaion</span>
+      </button>
+      <p id="status3"></p>
+    </div>
+  </div>
+
+  <!-- Modify Data Window -->
+  <div id="modifyDataModal" class="modal">
+    <div class="modal-content">
+      <h5>Modify Paper Topic</h5>
+      <div class="input-field">
+        <label for="selectedPaper">Paper Title:</label>
+        <input type="text" id="selectedPaper" readonly>
+      </div>
+  
+      <div class="input-field">
+        <label for="oldTopic">Old Topic:</label>
+        <input type="text" id="oldTopic" readonly>
+      </div>
+  
+      <div class="input-field">
+        <label for="newTopic">New Topic:</label>
+        <input type="text" id="newTopic" readonly>
+      </div>
+    </div>
+  
+    <div class="modal-footer">
+      <button class="modal-close btn red">Cancel</button>
+      <button id="saveChanges" class="btn green">Save Changes</button>
+    </div>
+  </div>
+  
+  
+</body>
+</html>

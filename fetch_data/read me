@@ -1,0 +1,22 @@
+1.crawl_icwe.py:
+Extracts a list of topics from ICWE over the past 10 years.
+The process must wait until topics from all years have been extracted.
+Supports custom logic for different page structures if the topic list is not found.
+
+2.pdf_parse_short.py:
+Extracts paper data from PDF-format paper collections.
+Prepare a local folder with the paper collections.
+The process must wait until all paper collections are processed.
+You can add new paper collections to the folder and rerun the container.
+
+3.main.py:
+Matches papers to topics.
+The process must wait until all papers have been matched.
+You can rerun the container, if there is list of topcis and paper collection for new year. 
+You can add different models or adjust short-text limits via config.py.
+
+
+
+  
+
+    

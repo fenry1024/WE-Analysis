@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topics</title>
+  <script src="/static/script_topic.js?v=2.2" defer></script>
+  <script src="/static/script_login.js?v=1.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=1.2">
+</head>
+<body>
+  <a href="#" data-target="mobile-nav" class="sidenav-trigger left"><i class="material-icons" style="color: black;">menu</i></a>
+  <nav class="hide-on-med-and-down">
+    
+    <div class="nav-wrapper grey lighten-3 hide-on-med-and-down">
+      <ul class="left hide-on-med-and-down">
+        <li><a href="#section1"> Topic Years</a></li>
+        <li><a href="#section2"> Annual Trends</a></li>
+        <li><a href="#section3"> Author Network</a></li>
+        <li><a href="#section4"> Author Search</a></li>
+      </ul>
+      <ul class="right hide-on-med-and-down">
+          <li><a href="#login-modal" class="waves-effect modal-trigger admin-link">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- drop-down nav-->
+  <ul class="sidenav" id="mobile-nav">
+    <li><a href="#section1"> Topic Years</a></li>
+    <li><a href="#section2"> Annual Trends</a></li>
+    <li><a href="#section3"> Author Network</a></li>
+    <li><a href="#section4"> Author Search</a></li>
+    <li><a href="#login-modal" class="modal-trigger admin-link">Admin</a></li>
+</ul>
+  <!-- login window -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <h4>Admin Login</h4>
+      <div class="input-field">
+        <input type="text" id="username">
+        <label for="username">Username</label>
+      </div>
+      <div class="input-field">
+        <input type="password" id="password">
+        <label for="password">Password</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="login-submit" class="btn blue darken-1">Login</button>
+      <button class="modal-close btn grey">Cancel</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section"></div>
+    <div class="section">
+      <h3>Evolution of Web Engineering Topics</h3>
+      <div id="topicDisplay"></div>
+    </div>
+    <div id="section1" class="section">
+      <div class="card">
+        <h5>Topic Years</h5>
+        <div class="row">
+          <div class="col s12 chart-container1">
+            <canvas id="timelineChart"></canvas> 
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="section2" class="section">
+      <div class="card">
+        <h5>Annual Trends by Selected Topic</h5>
+        <div class="row">
+          <div class="col s12 chart-container">
+            <canvas id="lineChart" style="width: 100%; height: 100%;"></canvas>
+          </div>
+        </div>
+        <!-- Information part  -->
+        <div class="row">
+          <div class="col s12 info-container">
+            <h6>Show Papers</h6>
+            <ul id="paperList" class="papers-list">
+              <!-- List of topics or List of papers  -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="section3" class="section">
+      <div class="card">
+        <h5>Author Collaboration Network for Selected Topic</h5>
+        <!-- Selector for year -->
+        <div class="row year-slider">
+          <div class="col s12">
+            <label for="yearRangeStart3">Start Year: <span id="selectedYearStart3" class="blue-text"></span></label>
+            <p class="range-field">
+              <input type="range" id="yearRangeStart3" min="2015" step="1">
+            </p>
+          </div>
+          <div class="col s12">
+            <label for="yearRangeEnd3">End Year: <span id="selectedYearEnd3" class="blue-text"></span></label>
+            <p class="range-field">
+              <input type="range" id="yearRangeEnd3" min="2015" step="1">
+            </p>
+          </div>
+        </div>
+        <!-- Button to display network -->
+        <div class="row">
+          <div class="col s12 center-align">
+            <button id="showNetworkButton" class="btn blue">Show Network</button>
+          </div>
+        </div>
+        <!-- Network Graph -->
+        <div id="networkGraphContainer" style="position: relative; width: 100%; height: 500px; border: 1px solid #ddd; overflow: hidden;">
+          <div id="networkGraph" style="width: 100%; height: 100%;"></div>
+          <button id="fullscreenButton" style="position: absolute; bottom: 10px; right: 10px; padding: 5px 10px; background: rgba(0, 0, 0, 0.6); color: white; border: none; cursor: pointer; border-radius: 5px;">
+              ⛶
+          </button>
+        </div>
+        <!-- Author Details -->
+        <div id="authorDetails" class="card-panel grey lighten-4">
+          <h6>Show Papers</h6>
+          <div id="authorInfo" class="papers-list">
+            <p class="grey-text">Click on an author node to see their details.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="section4" class="section">
+      <div class="card">
+        <h5>Author Search by Selected Topic</h5>
+        <!-- selector for an author (combobox) -->
+        <div class="row">
+          <div class="input-field col s12">
+            <input type="text" id="authorSearch" class="autocomplete" placeholder="Search Author">
+          </div>
+        </div>
+        <!-- Line Chart for Topics and Papers -->
+        <div class="row">
+          <div class="col s12 chart-container">
+            <canvas id="lineChart5" style="width: 100%; height: 100%;"></canvas>
+          </div>
+        </div>
+        <!-- 3 Information part  -->
+        <div class="row">
+          <div class="col s12 info-container">
+            <h6>Show Papers for Selected Topic</h6>
+            <ul id="InfoList" class="papers-list">
+              <!-- List of topics or List of papers  -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      const fullscreenBtn = document.getElementById("fullscreenButton");
+      if (fullscreenBtn) {
+        fullscreenBtn.style.display = "none";
+      }
+    }
+  </script>
+  
+  
+  
+</body>
+</html>
